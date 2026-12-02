@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Las Tercetas · Pizzería de molde en Martínez · Fugazzeta, empanadas y flan</title>
+<meta name="description" content="Pizza de molde, fugazzeta rellena y empanadas en Diag. Tucumán 699, Martínez. Más de 3.200 reseñas en Google. Pedí por WhatsApp o por teléfono.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--cream:#f6ecd9;--paper:#fffaf0;--red:#c8102e;--red2:#9e0c24;--green:#1f6f43;--ink:#2a1a12;--mustard:#e8b53a;--muted:#7b6656;--cheese:#ffd45c;--wa:#25d366}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Work Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  button,input{font-family:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:"Abril Fatface",Georgia,serif;font-weight:400;line-height:1;letter-spacing:.005em}
+  .red{color:var(--red)}
+  .mantel{background-color:#fff;background-image:repeating-conic-gradient(var(--red) 0 25%, #fff 0 50%);background-size:44px 44px}
+
+  #progress{position:fixed;top:0;left:0;height:5px;width:0;background:var(--red);z-index:90}
+  .demo-bar{background:var(--ink);color:#f2e3c6;font-size:13px;text-align:center;padding:8px 12px}
+  .demo-bar b{color:var(--mustard)}
+
+  nav{position:sticky;top:0;z-index:50;background:var(--cream);border-bottom:3px double var(--ink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+  .logo{text-decoration:none;display:flex;align-items:center;gap:10px}
+  .logo .badge{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:"Abril Fatface";font-size:22px;border:3px solid var(--ink);box-shadow:0 0 0 3px var(--cream) inset}
+  .logo b{font-family:"Abril Fatface";font-weight:400;font-size:24px;line-height:1;display:block}
+  .logo small{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:800}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:12px;border:3px solid var(--ink);font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:transform .15s, box-shadow .15s;white-space:nowrap;background:#fff;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-green{background:var(--green);color:#fff}
+  .btn-mustard{background:var(--mustard)}
+  .btn-wa{background:var(--wa);color:#063b1b}
+  .btn-sm{padding:9px 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+  @media(max-width:560px){nav .btn-sm{padding:8px 12px;font-size:13px}.logo b{font-size:20px}}
+
+  /* HERO */
+  .hero{position:relative;overflow:hidden;border-bottom:3px solid var(--ink)}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;padding-top:44px;padding-bottom:50px}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+  .stamp{display:inline-flex;align-items:center;gap:8px;border:2px dashed var(--red);color:var(--red);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:8px;transform:rotate(-2deg);margin-bottom:18px;background:var(--paper)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#16a34a;animation:pulse 1.4s infinite}
+  .dot.off{background:var(--red);animation:none}
+  @keyframes pulse{50%{opacity:.3}}
+  .hero h1{font-size:clamp(54px,9vw,116px);margin-bottom:18px}
+  .hero h1 span{display:block}
+  .hero h1 .w{opacity:0;transform:translateY(30px);animation:in .8s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes in{to{opacity:1;transform:none}}
+  .lead{font-size:19px;max-width:30em;margin-bottom:26px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+  .pizzabox{position:relative;touch-action:none;user-select:none}
+  .pizzabox svg{width:100%;height:auto;display:block;overflow:visible}
+  #slice{cursor:grab}
+  #slice.drag{cursor:grabbing}
+  .hint{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--ink);color:var(--cream);font-weight:800;font-size:13px;padding:7px 14px;border-radius:99px;white-space:nowrap;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translate(-50%,-6px)}}
+  .count{position:absolute;right:6px;top:6px;background:var(--mustard);border:3px solid var(--ink);border-radius:14px;padding:6px 10px;font-weight:800;font-size:13px;transform:rotate(4deg)}
+  .count b{font-family:"Abril Fatface";font-size:22px;font-weight:400}
+
+  .marquee{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--ink)}
+  .marquee .track{display:inline-block;padding:13px 0;animation:marq 24s linear infinite;font-family:"Abril Fatface";font-size:26px}
+  .marquee span{margin:0 16px}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  section{padding:88px 0;position:relative}
+  .kicker{display:inline-block;font-family:"Courier Prime",monospace;font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+  h2{font-size:clamp(42px,6.6vw,84px);margin-bottom:14px}
+  .sub{font-size:18px;max-width:36em;color:var(--muted);margin-bottom:36px}
+  .reveal{opacity:0;transform:translateY(34px) rotate(-.6deg);transition:opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}
+  .card{background:var(--paper);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink)}
+
+  /* MEDIO Y MEDIO */
+  .mym{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+  @media(max-width:900px){.mym{grid-template-columns:1fr}}
+  .board{padding:26px;position:relative;background:#c98a4b;background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 3px,transparent 3px 26px);border-radius:50%;aspect-ratio:1;max-width:460px;margin:0 auto;width:100%;border:4px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+  .board svg{width:100%;height:100%}
+  .half-lbl{display:flex;justify-content:space-between;gap:10px;margin:16px auto 0;max-width:460px;font-family:"Courier Prime";font-weight:700}
+  .half-lbl span{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:4px 10px}
+  .sides{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .side h4{font-family:"Courier Prime";font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .opt{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s}
+  .opt:hover{background:#fff3d6}
+  .opt.on{background:var(--ink);color:var(--cream)}
+  .poptop{animation:popt .5s cubic-bezier(.2,.8,.2,1.4)}
+  @keyframes popt{from{transform:scale(.6);opacity:0}}
+
+  /* CARTA + COMANDA */
+  .carta-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+  @media(max-width:900px){.carta-wrap{grid-template-columns:1fr}}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{padding:10px 16px;border:3px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;cursor:pointer}
+  .tab.on{background:var(--red);color:#fff}
+  .item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:2px dotted #c9b79c}
+  .item .nm{flex:1}
+  .item b{display:block;font-size:17px}
+  .item small{color:var(--muted);font-size:14px}
+  .item .pr{font-family:"Courier Prime";font-weight:700;font-size:17px;white-space:nowrap}
+  .add{width:42px;height:42px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--mustard);font-size:22px;font-weight:800;cursor:pointer;line-height:1;transition:transform .15s}
+  .add:active{transform:scale(.85)}
+  .tag{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:2px;letter-spacing:.05em}
+  .comanda{position:sticky;top:86px;background:#fffdf5;border:3px solid var(--ink);border-radius:6px;box-shadow:6px 6px 0 var(--ink);padding:22px 20px 20px;font-family:"Courier Prime",monospace;background-image:repeating-linear-gradient(transparent 0 29px,#dbe7f3 29px 30px);background-position:0 70px}
+  .comanda:before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,#fffdf5 8px) repeat-x;background-size:16px 12px}
+  .comanda h3{font-family:"Courier Prime";font-weight:700;font-size:22px;text-align:center;letter-spacing:.1em;border-bottom:2px dashed var(--ink);padding-bottom:8px;margin-bottom:10px}
+  .ln{display:flex;justify-content:space-between;gap:8px;line-height:30px;font-size:16px;overflow:hidden}
+  .ln.new .t{display:inline-block;overflow:hidden;white-space:nowrap;animation:type .6s steps(24) both}
+  @keyframes type{from{max-width:0}to{max-width:100%}}
+  .ln .q{display:flex;gap:4px;align-items:center}
+  .ln button{width:24px;height:24px;border-radius:6px;border:2px solid var(--ink);background:#fff;font-weight:700;cursor:pointer;line-height:1;font-family:inherit}
+  .tot{display:flex;justify-content:space-between;border-top:2px dashed var(--ink);margin-top:8px;padding-top:8px;font-weight:700;font-size:20px}
+  .empty{color:var(--muted);text-align:center;line-height:30px;padding:12px 0}
+  .modo{display:flex;gap:8px;margin:14px 0 10px}
+  .modo button{flex:1;padding:9px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;cursor:pointer;font-family:inherit}
+  .modo button.on{background:var(--green);color:#fff}
+  .comanda input{width:100%;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;margin-bottom:8px;font-family:inherit;font-size:15px;background:#fff}
+  .comanda .btn{width:100%;margin-top:6px;font-family:"Work Sans"}
+  .shake{animation:shake .4s}
+  @keyframes shake{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+
+  /* RESEÑAS */
+  .bars{display:grid;gap:14px}
+  .bar{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;font-weight:800}
+  .bar .tr{height:30px;border:3px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden}
+  .bar .fill{height:100%;width:0;background:var(--red);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar:nth-child(2) .fill{background:var(--mustard)}.bar:nth-child(3) .fill{background:var(--green)}.bar:nth-child(4) .fill{background:var(--ink)}
+  .bar .n{font-family:"Courier Prime";font-size:18px}
+  .revgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+  @media(max-width:900px){.revgrid{grid-template-columns:1fr}}
+  .bignum{font-family:"Abril Fatface";font-size:clamp(80px,14vw,170px);line-height:.9;color:var(--red)}
+  .tip{margin-top:20px;padding:16px 18px;display:flex;gap:12px;align-items:center}
+
+  /* HORARIO */
+  .info{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+  @media(max-width:900px){.info{grid-template-columns:1fr}}
+  .status{display:flex;gap:12px;align-items:center;padding:14px 16px;border:3px solid var(--ink);border-radius:14px;margin-bottom:16px;font-weight:700}
+  .status.si{background:#d9f5df}.status.no{background:#ffe1e1}
+  .status b{display:block}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:8px 0;border-bottom:2px dotted #c9b79c}
+  .hours td:last-child{text-align:right;font-weight:800}
+  .hours tr.today td{color:var(--red)}
+  .map{border:3px solid var(--ink);border-radius:20px;overflow:hidden;min-height:380px;box-shadow:6px 6px 0 var(--ink)}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  .final{text-align:center;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:0}
+  .final .inner{background:var(--cream);margin:40px auto;max-width:760px;border:3px solid var(--ink);border-radius:20px;padding:60px 24px;box-shadow:8px 8px 0 var(--ink)}
+  .final h2{font-size:clamp(44px,8vw,96px)}
+  footer{font-size:14px;padding:26px 0 100px;color:var(--muted)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;min-width:62px;height:62px;border-radius:99px;background:var(--red);color:#fff;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 18px;box-shadow:4px 4px 0 var(--ink);font-weight:800;text-decoration:none;transition:transform .2s}
+  .fab .bd{background:var(--mustard);color:var(--ink);border:2px solid var(--ink);border-radius:99px;min-width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+  .fab.bump{animation:bump .5s}
+  @keyframes bump{40%{transform:scale(1.18) rotate(-6deg)}}
+  .toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);opacity:0;z-index:96;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;transition:all .3s;pointer-events:none;border:3px solid var(--mustard);max-width:90vw;text-align:center}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}.hero h1 .w{opacity:1;transform:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div class="demo-bar"><b>Demo de propuesta</b> · Página de ejemplo hecha para Las Tercetas. Carta y precios son de muestra.</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span class="badge">LT</span><span><b>Las Tercetas</b><small>Pizzería · Martínez</small></span></a>
+    <a href="#carta" class="btn btn-red btn-sm">🍕 Pedir</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="stamp"><span class="dot" id="heroDot"></span><span id="heroStatus">Diag. Tucumán 699</span></div>
+      <h1><span class="w">Pizza de</span><span class="w red" style="animation-delay:.12s">molde,</span><span class="w" style="animation-delay:.24s">como siempre.</span></h1>
+      <p class="lead">El clásico de Martínez: fugazzeta rellena, empanadas que vuelan y flan casero. Para comer acá, llevar o pedir a casa.</p>
+      <div class="btns">
+        <a href="#carta" class="btn btn-red">Armar mi pedido →</a>
+        <a href="#mitad" class="btn btn-mustard">Medio y medio</a>
+      </div>
+    </div>
+    <div class="pizzabox" id="pizzabox">
+      <svg id="pizzaSvg" viewBox="-20 -20 440 440" aria-label="Pizza: arrastrá una porción"></svg>
+      <div class="count">Porciones robadas: <b id="robadas">0</b></div>
+      <div class="hint" id="hint">👆 Arrastrá la porción</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee"><div class="track" id="marq"></div></div>
+
+<section id="mitad">
+  <div class="wrap">
+    <div class="mym">
+      <div>
+        <span class="kicker reveal">// el clásico de la mesa</span>
+        <h2 class="reveal d1">¿Medio y <span class="red">medio?</span></h2>
+        <p class="sub reveal d2">Elegí una mitad de cada lado y mirá cómo queda tu pizza. Cuando te guste, va directo a la comanda.</p>
+        <div class="sides reveal">
+          <div class="side"><h4>← Mitad izquierda</h4><div id="leftOpts"></div></div>
+          <div class="side"><h4>Mitad derecha →</h4><div id="rightOpts"></div></div>
+        </div>
+        <button class="btn btn-red reveal" id="addHalf" style="margin-top:14px;width:100%">Sumar a la comanda · <span id="halfPrice"></span></button>
+      </div>
+      <div class="reveal d1">
+        <div class="board"><svg id="halfSvg" viewBox="0 0 400 400"></svg></div>
+        <div class="half-lbl"><span id="lblL">Muzzarella</span><span id="lblR">Fugazzeta</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="carta" class="mantel" style="padding:0">
+  <div style="background:rgba(246,236,217,.94);padding:88px 0">
+    <div class="wrap">
+      <span class="kicker reveal">// la carta</span>
+      <h2 class="reveal d1">Tocá y se anota <span class="red">en la comanda</span></h2>
+      <p class="sub reveal d2">Como cuando el mozo te toma el pedido. Después lo mandás por WhatsApp o lo dictás por teléfono.</p>
+      <div class="carta-wrap">
+        <div class="card reveal" style="padding:24px">
+          <div class="tabs" id="tabs"></div>
+          <div id="items"></div>
+          <p style="font-size:13px;color:var(--muted);margin-top:12px">Precios de muestra para la demo.</p>
+        </div>
+        <div class="comanda reveal d1" id="comanda">
+          <h3>COMANDA Nº <span id="nro">0247</span></h3>
+          <div id="lines"></div>
+          <div class="tot"><span>TOTAL</span><span id="total">$0</span></div>
+          <div class="modo" id="modo"><button class="on" data-m="0">🏃 Retiro</button><button data-m="1">🛵 Delivery</button><button data-m="2">🍽 Mesa</button></div>
+          <input id="cNombre" placeholder="Tu nombre">
+          <input id="cDir" placeholder="Dirección de entrega" style="display:none">
+          <button class="btn btn-wa" id="sendWa">Mandar comanda por WhatsApp</button>
+          <a class="btn" id="callBtn" href="tel:+541147924980">📞 Llamar y dictarla</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="revgrid">
+      <div>
+        <span class="kicker reveal">// lo que dice la gente</span>
+        <div class="bignum reveal d1" data-count="3214">0</div>
+        <h2 class="reveal d2" style="font-size:clamp(30px,4vw,48px)">reseñas en Google · 4,3 ★</h2>
+        <div class="card tip reveal"><span style="font-size:30px">⏰</span><div><b>Consejo de los que saben:</b> vení temprano, que se llena. Muchas reseñas lo repiten.</div></div>
+      </div>
+      <div class="card reveal d1" style="padding:26px">
+        <h3 style="font-size:28px;margin-bottom:4px">Lo que más nombran</h3>
+        <p style="color:var(--muted);margin-bottom:18px;font-size:14px">Cantidad de reseñas de Google que mencionan cada palabra.</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" style="padding-top:0">
+  <div class="wrap">
+    <span class="kicker reveal">// dónde estamos</span>
+    <h2 class="reveal d1">Diagonal Tucumán 699</h2>
+    <div class="info">
+      <div class="card reveal" style="padding:26px">
+        <div class="status" id="status"></div>
+        <table class="hours" id="hours"></table>
+        <p style="margin-top:16px">📍 <b>Diag. Tucumán 699, Martínez</b><br>📞 <a href="tel:+541147924980">11 4792-4980</a></p>
+        <p style="margin-top:6px;font-size:14px;color:var(--muted)">Consumo en el local · Para llevar · Delivery</p>
+        <div class="btns" style="margin-top:16px">
+          <a class="btn btn-sm" href="https://www.facebook.com/pages/Pizzeria-Las-Tercetas/158442530899633" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-green btn-sm" href="https://www.google.com/maps/dir/?api=1&destination=Las+Tercetas+Diag.+Tucum%C3%A1n+699+Mart%C3%ADnez" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1"><iframe loading="lazy" title="Mapa" src="https://maps.google.com/maps?q=Las%20Tercetas%2C%20Diag.%20Tucum%C3%A1n%20699%2C%20Mart%C3%ADnez&z=16&output=embed"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<section class="final mantel">
+  <div class="wrap">
+    <div class="inner reveal">
+      <h2>¿Hoy se come <span class="red">pizza?</span></h2>
+      <p style="font-size:19px;margin:18px auto 28px;max-width:28em">Armá tu comanda en un minuto y pasá a buscarla, o te la llevamos.</p>
+      <a href="#carta" class="btn btn-red">Armar mi pedido →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Las Tercetas · Diag. Tucumán 699, Martínez</span>
+    <span>Demo diseñada por <b>[Tu nombre]</b></span>
+  </div>
+</footer>
+
+<a class="fab" href="#comanda" id="fab" aria-label="Ver comanda">🧾 <span class="bd" id="fabN">0</span></a>
+<div class="toast" id="toast"></div>
+
+<script>
+  // El 11 4792-4980 parece fijo: confirmar si tienen WhatsApp
+  const WA = "541147924980";
+  const $ = id => document.getElementById(id);
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+  const waLink = t => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+  const fmt = n => "$" + n.toLocaleString("es-AR");
+  let toastT;
+  function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),2200); }
+  const nowBA = () => new Date(new Date().toLocaleString("en-US",{timeZone:"America/Argentina/Buenos_Aires"}));
+  const el = (tag,attrs) => { const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; };
+
+  /* ---------- Carta ---------- */
+  const CARTA = {
+    "Pizzas de molde":[
+      {id:"muzza",n:"Muzzarella",d:"La de siempre, con aceitunas.",p:14500},
+      {id:"fuga",n:"Fugazzeta",d:"Cebolla y muzzarella a full.",p:15500},
+      {id:"fugar",n:"Fugazzeta rellena",d:"Doble masa, rellena de queso.",p:19900,tag:"LA MÁS PEDIDA"},
+      {id:"napo",n:"Napolitana",d:"Tomate en rodajas y ajo.",p:16500},
+      {id:"tres",n:"Tres quesos",d:"Muzza, roquefort y provolone.",p:17900},
+      {id:"cala",n:"Calabresa",d:"Longaniza y morrón.",p:17500},
+      {id:"jym",n:"Jamón y morrones",d:"Un clásico de bodegón.",p:17200},
+      {id:"esp",n:"Especial Las Tercetas",d:"La de la casa, con todo.",p:19500,tag:"DE LA CASA"}
+    ],
+    "Empanadas":[
+      {id:"e-carne",n:"Carne",d:"Jugosa, al horno.",p:1900},
+      {id:"e-jyq",n:"Jamón y queso",d:"La que nunca falla.",p:1900},
+      {id:"e-pollo",n:"Pollo",d:"Con cebolla y morrón.",p:1900},
+      {id:"e-humita",n:"Humita",d:"Choclo cremoso.",p:1900},
+      {id:"e-docena",n:"Docena surtida",d:"Elegí sabores en el mensaje.",p:20500,tag:"AHORRÁS"}
+    ],
+    "Postres y bebidas":[
+      {id:"flan",n:"Flan casero",d:"Con dulce de leche o crema.",p:5200,tag:"CASERO"},
+      {id:"gaseosa",n:"Gaseosa 1,5 L",d:"Línea Coca-Cola.",p:4200},
+      {id:"birra",n:"Cerveza 1 L",d:"Bien fría.",p:5800},
+      {id:"vino",n:"Vino de la casa",d:"Tinto, en pingüino.",p:7500}
+    ]
+  };
+  const ALL = Object.values(CARTA).flat();
+  const PIZZAS = CARTA["Pizzas de molde"];
+
+  /* ---------- Toppings ---------- */
+  function rnd(seed){ let s=seed; return ()=>(s=(s*9301+49297)%233280)/233280; }
+  function toppings(id, g, cx, cy, R, filter, seed){
+    const r=rnd(seed||11);
+    const pts=(n)=>{ const out=[]; for(let i=0;i<n*3&&out.length<n;i++){ const a=r()*6.283, d=Math.sqrt(r())*R*.82, x=cx+Math.cos(a)*d, y=cy+Math.sin(a)*d; if(!filter||filter(x,y)) out.push([x,y,a]); } return out; };
+    const add=(t,a)=>g.appendChild(el(t,a));
+    if(id==="muzza"||id==="fugar"){ pts(14).forEach(([x,y])=>{ add("circle",{cx:x,cy:y,r:6,fill:"#2f3b2a"}); add("circle",{cx:x,cy:y,r:2.2,fill:"#c8102e"}); }); }
+    if(id==="fuga"||id==="fugar"){ pts(id==="fuga"?22:10).forEach(([x,y,a])=>add("path",{d:`M${x-9} ${y} a9 6 ${a*57} 1 1 18 0`,stroke:"#f7f1e1",fill:"none","stroke-width":3.2,"stroke-linecap":"round",opacity:.95})); }
+    if(id==="napo"){ pts(9).forEach(([x,y])=>{ add("circle",{cx:x,cy:y,r:15,fill:"#e0362c"}); add("circle",{cx:x,cy:y,r:10,fill:"#f2614f"}); add("circle",{cx:x-3,cy:y-2,r:2,fill:"#ffd9a8"}); add("circle",{cx:x+4,cy:y+3,r:2,fill:"#ffd9a8"}); }); pts(16).forEach(([x,y])=>add("rect",{x:x,y:y,width:5,height:3,rx:1,fill:"#fff7e0"})); }
+    if(id==="tres"){ pts(16).forEach(([x,y],i)=>add("ellipse",{cx:x,cy:y,rx:11,ry:8,fill:["#fff3c4","#cfd8e8","#f5c26b"][i%3],opacity:.95})); pts(10).forEach(([x,y])=>add("circle",{cx:x,cy:y,r:2.5,fill:"#5a7ba8"})); }
+    if(id==="cala"){ pts(14).forEach(([x,y])=>{ add("circle",{cx:x,cy:y,r:10,fill:"#a2332b"}); add("circle",{cx:x-3,cy:y-2,r:2,fill:"#f3d0b5"}); add("circle",{cx:x+3,cy:y+3,r:1.6,fill:"#f3d0b5"}); }); pts(6).forEach(([x,y,a])=>add("rect",{x:x-12,y:y-3,width:24,height:6,rx:3,fill:"#d93a2f",transform:`rotate(${a*57} ${x} ${y})`})); }
+    if(id==="jym"){ pts(12).forEach(([x,y,a])=>add("rect",{x:x-10,y:y-8,width:20,height:16,rx:4,fill:"#f2a0a6",transform:`rotate(${a*57} ${x} ${y})`})); pts(10).forEach(([x,y,a])=>add("rect",{x:x-13,y:y-3,width:26,height:6,rx:3,fill:"#d81e2c",transform:`rotate(${a*57} ${x} ${y})`})); }
+    if(id==="esp"){ toppings("jym",g,cx,cy,R,filter,seed+3); toppings("muzza",g,cx,cy,R,filter,seed+5); pts(8).forEach(([x,y])=>add("ellipse",{cx:x,cy:y,rx:7,ry:4,fill:"#f2d47a"})); }
+  }
+  function cheeseBase(g,cx,cy,R,clip){
+    const a={cx,cy,r:R,fill:"#d9893a"}; if(clip) a["clip-path"]=clip; g.appendChild(el("circle",a));
+    const b={cx,cy,r:R-12,fill:"#f9c74f"}; if(clip) b["clip-path"]=clip; g.appendChild(el("circle",b));
+    const c={cx,cy,r:R-18,fill:"#ffd76a"}; if(clip) c["clip-path"]=clip; g.appendChild(el("circle",c));
+  }
+
+  /* ---------- Hero: porción con queso que se estira ---------- */
+  (function(){
+    const svg=$("pizzaSvg"), C=200, R=180, A0=-112.5*Math.PI/180, A1=-67.5*Math.PI/180;
+    const defs=el("defs",{}); svg.appendChild(defs);
+    const cp=el("clipPath",{id:"restClip"}); cp.appendChild(el("path",{d:`M${C} ${C} L${C+Math.cos(A1)*R*1.2} ${C+Math.sin(A1)*R*1.2} A${R*1.2} ${R*1.2} 0 1 1 ${C+Math.cos(A0)*R*1.2} ${C+Math.sin(A0)*R*1.2} Z`})); defs.appendChild(cp);
+    const cs=el("clipPath",{id:"sliceClip"}); cs.appendChild(el("path",{d:`M${C} ${C} L${C+Math.cos(A0)*R*1.2} ${C+Math.sin(A0)*R*1.2} A${R*1.2} ${R*1.2} 0 0 1 ${C+Math.cos(A1)*R*1.2} ${C+Math.sin(A1)*R*1.2} Z`})); defs.appendChild(cs);
+    svg.appendChild(el("circle",{cx:C,cy:C+8,r:R+14,fill:"rgba(0,0,0,.18)"}));
+    svg.appendChild(el("circle",{cx:C,cy:C,r:R+12,fill:"#e9e4da",stroke:"#2a1a12","stroke-width":4}));
+    const rest=el("g",{"clip-path":"url(#restClip)"}); svg.appendChild(rest);
+    cheeseBase(rest,C,C,R); toppings("fugar",rest,C,C,R,null,7);
+    for(let i=0;i<8;i++){ const a=A0+i*Math.PI/4; rest.appendChild(el("line",{x1:C,y1:C,x2:C+Math.cos(a)*R,y2:C+Math.sin(a)*R,stroke:"#c9732c","stroke-width":2,opacity:.55})); }
+    const strings=el("g",{}); svg.appendChild(strings);
+    const slice=el("g",{id:"slice"}); svg.appendChild(slice);
+    const inner=el("g",{"clip-path":"url(#sliceClip)"}); slice.appendChild(inner);
+    cheeseBase(inner,C,C,R); toppings("fugar",inner,C,C,R,null,7);
+    const T=[.22,.42,.62,.82], S=[];
+    T.forEach(t=>{ [A0,A1].forEach(a=>{ const p=el("path",{fill:"none",stroke:"#ffc93c","stroke-linecap":"round"}); strings.appendChild(p); S.push({p,x:C+Math.cos(a)*R*t,y:C+Math.sin(a)*R*t}); }); });
+    let drag=false, sx=0, sy=0, dx=0, dy=0, snapped=false, robadas=0, scale=1;
+    function draw(){
+      slice.setAttribute("transform",`translate(${dx} ${dy})`);
+      const d=Math.hypot(dx,dy);
+      S.forEach((s,i)=>{
+        if(snapped||d<4){ s.p.setAttribute("d",""); return; }
+        const x2=s.x+dx, y2=s.y+dy, mx=(s.x+x2)/2, my=(s.y+y2)/2+Math.min(60,d*.25)+(i%3)*4;
+        s.p.setAttribute("d",`M${s.x} ${s.y} Q${mx} ${my} ${x2} ${y2}`);
+        s.p.setAttribute("stroke-width",Math.max(2.5,10-d/24));
+        s.p.setAttribute("opacity",Math.max(.6,1-d/400));
+      });
+    }
+    const pt=e=>{ const r=svg.getBoundingClientRect(); scale=440/r.width; return [e.clientX*scale,e.clientY*scale]; };
+    slice.addEventListener("pointerdown",e=>{ if(snapped) return; drag=true; slice.classList.add("drag"); slice.setPointerCapture(e.pointerId); const [x,y]=pt(e); sx=x-dx; sy=y-dy; $("hint").style.display="none"; });
+    slice.addEventListener("pointermove",e=>{ if(!drag) return; const [x,y]=pt(e); dx=x-sx; dy=y-sy; if(Math.hypot(dx,dy)>230&&!snapped){ snap(); } draw(); });
+    const up=()=>{ if(!drag) return; drag=false; slice.classList.remove("drag"); if(!snapped) back(); };
+    slice.addEventListener("pointerup",up); slice.addEventListener("pointercancel",up);
+    function back(){ const x0=dx,y0=dy,t0=performance.now(); (function f(t){ const k=Math.min(1,(t-t0)/450), e=1-Math.pow(1-k,3)*Math.cos(k*8)*0+0; const q=1-Math.pow(1-k,3); dx=x0*(1-q); dy=y0*(1-q); draw(); if(k<1) requestAnimationFrame(f); })(t0); }
+    function snap(){
+      snapped=true; drag=false; robadas++; $("robadas").textContent=robadas;
+      toast(["🧀 ¡Mirá cómo estira esa fugazzeta!","🍕 ¡Esa porción es tuya!","😋 Otra más y pedís la entera"][ (robadas-1)%3 ]);
+      slice.style.transition="opacity .5s, transform .5s"; slice.style.opacity=0;
+      setTimeout(()=>{ slice.style.transition="none"; dx=0; dy=0; draw(); slice.style.transition="opacity .6s"; slice.style.opacity=1; snapped=false; },900);
+      draw();
+    }
+    draw();
+  })();
+
+  $("marq").innerHTML=Array(3).fill(["Fugazzeta rellena","★","Pizza de molde","★","Empanadas","★","Flan casero","★","Medio y medio","★","Martínez","★"]).flat().map(x=>`<span>${x}</span>`).join("");
+
+  /* ---------- Medio y medio ---------- */
+  let hL=0, hR=1;
+  function renderHalf(changed){
+    const svg=$("halfSvg"); svg.innerHTML="";
+    const defs=el("defs",{}); svg.appendChild(defs);
+    const cl=el("clipPath",{id:"cL"}); cl.appendChild(el("rect",{x:0,y:0,width:200,height:400})); defs.appendChild(cl);
+    const cr=el("clipPath",{id:"cR"}); cr.appendChild(el("rect",{x:200,y:0,width:200,height:400})); defs.appendChild(cr);
+    cheeseBase(svg,200,200,180);
+    const gl=el("g",{"clip-path":"url(#cL)"}); const gr=el("g",{"clip-path":"url(#cR)"});
+    toppings(PIZZAS[hL].id,gl,200,200,180,(x)=>x<196,3); toppings(PIZZAS[hR].id,gr,200,200,180,(x)=>x>204,9);
+    if(changed==="L") gl.setAttribute("class","poptop"); if(changed==="R") gr.setAttribute("class","poptop");
+    gl.style.transformOrigin=gr.style.transformOrigin="200px 200px";
+    svg.appendChild(gl); svg.appendChild(gr);
+    svg.appendChild(el("line",{x1:200,y1:22,x2:200,y2:378,stroke:"#b5621f","stroke-width":3,"stroke-dasharray":"6 6"}));
+    $("lblL").textContent=PIZZAS[hL].n; $("lblR").textContent=PIZZAS[hR].n;
+    $("halfPrice").textContent=fmt(Math.max(PIZZAS[hL].p,PIZZAS[hR].p));
+    ["leftOpts","rightOpts"].forEach((k,s)=>$(k).innerHTML=PIZZAS.map((p,i)=>`<button class="opt ${i===(s?hR:hL)?"on":""}" data-i="${i}">${p.n}</button>`).join(""));
+  }
+  $("leftOpts").addEventListener("click",e=>{ const b=e.target.closest(".opt"); if(b){ hL=+b.dataset.i; renderHalf("L"); } });
+  $("rightOpts").addEventListener("click",e=>{ const b=e.target.closest(".opt"); if(b){ hR=+b.dataset.i; renderHalf("R"); } });
+  $("addHalf").onclick=()=>{
+    const a=PIZZAS[hL], b=PIZZAS[hR];
+    const key=a.id===b.id?a.id:`mym-${a.id}-${b.id}`;
+    if(a.id===b.id) addItem(a); else addItem({id:key,n:`½ ${a.n} + ½ ${b.n}`,p:Math.max(a.p,b.p)});
+  };
+  renderHalf();
+
+  /* ---------- Carta y comanda ---------- */
+  let tab=Object.keys(CARTA)[0], modo=0;
+  const order=[]; const extra={};
+  function renderTabs(){ $("tabs").innerHTML=Object.keys(CARTA).map(k=>`<button class="tab ${k===tab?"on":""}" data-k="${k}">${k}</button>`).join(""); }
+  function renderItems(){ $("items").innerHTML=CARTA[tab].map(it=>`<div class="item"><div class="nm"><b>${it.n}${it.tag?`<span class="tag">${it.tag}</span>`:""}</b><small>${it.d}</small></div><span class="pr">${fmt(it.p)}</span><button class="add" data-id="${it.id}" aria-label="Agregar ${it.n}">+</button></div>`).join(""); }
+  $("tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(b){ tab=b.dataset.k; renderTabs(); renderItems(); } });
+  $("items").addEventListener("click",e=>{ const b=e.target.closest(".add"); if(b) addItem(ALL.find(x=>x.id===b.dataset.id)); });
+  let lastNew=null;
+  function addItem(it){
+    extra[it.id]=it;
+    const o=order.find(x=>x.id===it.id); if(o) o.q++; else order.push({id:it.id,q:1});
+    lastNew=it.id; renderOrder(); toast("✍️ Anotado: "+it.n);
+    const f=$("fab"); f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump");
+  }
+  function renderOrder(){
+    if(!order.length){ $("lines").innerHTML=`<div class="empty">— todavía no pediste nada —</div>`; }
+    else $("lines").innerHTML=order.map(o=>{ const it=extra[o.id]; return `<div class="ln ${o.id===lastNew?"new":""}"><span class="t">${o.q}x ${it.n}</span><span class="q"><button data-id="${o.id}" data-d="-1">−</button><button data-id="${o.id}" data-d="1">+</button> ${fmt(it.p*o.q)}</span></div>`; }).join("");
+    lastNew=null;
+    const tot=order.reduce((s,o)=>s+extra[o.id].p*o.q,0);
+    $("total").textContent=fmt(tot);
+    $("fabN").textContent=order.reduce((s,o)=>s+o.q,0);
+  }
+  $("lines").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const o=order.find(x=>x.id===b.dataset.id); o.q+=+b.dataset.d; if(o.q<=0) order.splice(order.indexOf(o),1); renderOrder(); });
+  $("modo").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; modo=+b.dataset.m; document.querySelectorAll("#modo button").forEach(x=>x.classList.toggle("on",x===b)); $("cDir").style.display=modo===1?"block":"none"; $("cDir").placeholder="Dirección de entrega"; });
+  $("sendWa").onclick=()=>{
+    if(!order.length){ $("comanda").classList.remove("shake"); void $("comanda").offsetWidth; $("comanda").classList.add("shake"); toast("La comanda está vacía 🍕"); return; }
+    const M=["Para retirar","Delivery","Para comer en el local"];
+    let msg=`Hola Las Tercetas! Quiero hacer un pedido 🍕\n\n`+order.map(o=>`• ${o.q}x ${extra[o.id].n}`).join("\n")+`\n\nTotal aprox.: ${$("total").textContent}\nModo: ${M[modo]}`;
+    if($("cNombre").value.trim()) msg+=`\nA nombre de: ${$("cNombre").value.trim()}`;
+    if(modo===1&&$("cDir").value.trim()) msg+=`\nDirección: ${$("cDir").value.trim()}`;
+    toast("🛵 ¡Comanda lista! Te llevamos a WhatsApp"); setTimeout(()=>window.open(waLink(msg),"_blank"),700);
+  };
+  renderTabs(); renderItems(); renderOrder();
+  $("nro").textContent=String(200+Math.floor(Math.random()*700)).padStart(4,"0");
+
+  /* ---------- Reseñas ---------- */
+  const WORDS=[["Empanadas",139],["Fugazzeta",129],["Molde",59],["Bodegón",32]];
+  $("bars").innerHTML=WORDS.map(([w,n])=>`<div class="bar"><span>${w}</span><div class="tr"><div class="fill" data-w="${n/139*100}"></div></div><span class="n">${n}</span></div>`).join("");
+  const bio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.querySelectorAll(".fill").forEach((f,i)=>setTimeout(()=>f.style.width=f.dataset.w+"%",i*150)); bio.unobserve(e.target); } }),{threshold:.3});
+  bio.observe($("bars"));
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const x=e.target, to=+x.dataset.count, t0=performance.now();
+    (function f(t){ const k=Math.min(1,(t-t0)/1600); x.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString("es-AR"); if(k<1) requestAnimationFrame(f); })(t0); cio.unobserve(x); }));
+  document.querySelectorAll("[data-count]").forEach(x=>cio.observe(x));
+
+  /* ---------- Horarios ---------- */
+  const H={1:[]}; [0,2,3,4,5,6].forEach(d=>H[d]=[[540,900],[1140,1380]]);
+  const DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+  const hhmm=m=>`${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+  const dur=m=>m>=60?`${Math.floor(m/60)} h ${m%60} min`:`${m} min`;
+  function renderHours(){
+    const n=nowBA(), d=n.getDay(), m=n.getHours()*60+n.getMinutes();
+    $("hours").innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr class="${i===d?"today":""}"><td>${DN[i]}</td><td>${H[i].length?H[i].map(x=>`${hhmm(x[0])}–${hhmm(x[1])}`).join(" y "):"Cerrado"}</td></tr>`).join("");
+    const cur=H[d].find(x=>m>=x[0]&&m<x[1]);
+    if(cur){ $("status").className="status si"; $("status").innerHTML=`<span style="font-size:24px">🔥</span><div><b>Horno prendido</b>Cierra en ${dur(cur[1]-m)}</div>`; $("heroDot").classList.remove("off"); $("heroStatus").textContent="Abierto ahora · horno prendido"; }
+    else { let msg=""; const later=H[d].find(x=>x[0]>m); if(later) msg=`Vuelve a abrir hoy a las ${hhmm(later[0])}`; else { for(let k=1;k<=7;k++){ const dd=(d+k)%7; if(H[dd].length){ msg=`Abre ${k===1?"mañana":"el "+DN[dd].toLowerCase()} a las ${hhmm(H[dd][0][0])}`; break; } } }
+      $("status").className="status no"; $("status").innerHTML=`<span style="font-size:24px">🌙</span><div><b>Ahora cerrado</b>${msg}.</div>`; $("heroDot").classList.add("off"); $("heroStatus").textContent=msg; }
+  }
+  renderHours(); setInterval(renderHours,60000);
+
+  /* ---------- Varios ---------- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(x=>io.observe(x));
+  function onScroll(){ const h=document.documentElement.scrollHeight-innerHeight; $("progress").style.width=(scrollY/h*100)+"%"; }
+  addEventListener("scroll",onScroll,{passive:true}); onScroll();
+</script>
+</body>
+</html>
